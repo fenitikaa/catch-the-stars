@@ -6,18 +6,39 @@ int main() {
     initscr();
     noecho();
     srand(time(0));
-    int baris[3] = {0, 5, 10};
-    int kolom[3] = {rand() % 40 + 25, rand() % 40 + 25, rand() % 40 + 25};
-    while (true) {
-        clear();
-        for (int i = 0; i < 3; i++) {
-            baris[i]++;
-            if (baris[i] == 20) {
-                baris[i] = 0;
-                kolom[i] = rand() % 40 + 25;
-            }
-            mvprintw(baris[i], kolom[i], "*");
+// ==================== BAGIAN RANGGA ====================
+// Lima bintang dengan posisi dan gerak jatuh acak
+int barisBintang[5], kolomBintang[5];
+
+for (int i = 0; i < 5; i++) {
+    barisBintang[i] = rand() % 32;
+    kolomBintang[i] = rand() % 40 + 25;
+}
+// ==================== BAGIAN RANGGA ====================
+// Gerak jatuh bintang dan reset posisi acak
+if (++hitunganFrame == 15) {
+    hitunganFrame = 0;
+    for (int i = 0; i < 5; i++) {
+        if (++barisBintang[i] >= posisiBaris &&
+            kolomBintang[i] >= posisiKolom &&
+            kolomBintang[i] <= posisiKolom + 7) {
+            score++;
+            barisBintang[i] = rand() % 10;
+            kolomBintang[i] = rand() % 40 + 25;
         }
+        else if (barisBintang[i] >= 34) {
+            barisBintang[i] = rand() % 10;
+            kolomBintang[i] = rand() % 40 + 25;
+        }
+    }
+}
+// ==================== BAGIAN RANGGA ====================
+// Menampilkan bintang
+for (int i = 0; i < 5; i++) {
+    wattron(arena, COLOR_PAIR(3));
+    mvwprintw(arena, barisBintang[i], kolomBintang[i], "*");
+    wattroff(arena, COLOR_PAIR(3));
+}
         refresh();
         napms(200);
     }
